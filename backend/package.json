@@ -1,0 +1,18 @@
+{
+  "name": "trading-sim-backend",
+  "version": "1.0.0",
+  "description": "Socket.io bridge for C++ trading engine",
+  "main": "server.js",
+  "scripts": {
+    "build:engine": "g++ -std=c++17 -O2 ../cpp/engine.cpp ../cpp/rb_tree.cpp -o ../cpp/engine",
+    "start": "npm run build:engine && node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.0",
+    "express": "^4.21.2",
+    "mongoose": "^8.13.2",
+    "socket.io": "^4.8.1"
+  }
+}
