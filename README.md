@@ -92,12 +92,13 @@ set MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>/<db>?retryWrites=true&
 Copy [.env.example](.env.example) to `.env` and update with your MongoDB connection:
 
 ```bash
-cp .env.example .env  # or copy .env.example .env on Windows
+copy .env.example .env  # Windows
+cp .env.example .env   # Mac/Linux
 ```
 
 Edit `.env` with your MongoDB Atlas credentials.
 
-### 2. Run Backend (Node + C++)
+### 2. Run Backend (Terminal 1)
 
 ```bash
 cd backend
@@ -107,17 +108,7 @@ npm start
 
 Backend runs on `http://localhost:4000`.
 
-`npm start` compiles the C++ engine first:
-
-```bash
-g++ -std=c++17 -O2 ../cpp/engine.cpp ../cpp/rb_tree.cpp -o ../cpp/engine
-```
-
-Note: if `engine.exe` is locked on Windows, stop the existing backend process before running `npm start`.
-
-## Run Frontend
-
-Open a second terminal:
+### 3. Run Frontend (Terminal 2)
 
 ```bash
 cd frontend
@@ -127,11 +118,25 @@ npm run dev
 
 Frontend runs on `http://localhost:5173`.
 
-Frontend now includes:
+### 4. Open Browser
 
-- Trade History table (from `GET /trades`)
-- Order History panel (from `GET /orders`)
-- Historical candlestick chart (from `GET /candles`)
+Navigate to **`http://localhost:5173`**
+
+Wait 2-3 seconds for WebSocket connection.
+
+---
+
+## 📖 Detailed Execution Guide
+
+For complete step-by-step instructions with:
+
+- All component explanations with diagrams
+- Complete trading workflow example
+- Interactive test scenarios
+- Backend console output reference
+- Troubleshooting & FAQs
+
+**→ See [EXECUTION_GUIDE.txt](EXECUTION_GUIDE.txt)**
 
 ## C++ Engine Command Protocol (stdin)
 
